@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tushar Kakkar | Manager - Data Engineering</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --paper-soft:#F6F8F9;
+    --ink:#141B22;
+    --ink-2:#3E4C59;
+    --ink-3:#6B7684;
+    --line:#E1E7EC;
+    --accent:#0B7285;
+    --accent-2:#0891A1;
+    --accent-soft:#E3F4F5;
+    --accent-dark:#075463;
+
+    --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "Consolas", "Liberation Mono", Menlo, monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink-2);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:var(--accent-dark);}
+  a:hover{color:var(--accent-2);}
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+    border-radius:2px;
+  }
+
+  .skip-link{
+    position:absolute;
+    left:-999px;
+    top:auto;
+    background:var(--ink);
+    color:#fff;
+    padding:10px 16px;
+    z-index:100;
+    border-radius:4px;
+  }
+  .skip-link:focus{
+    left:16px;
+    top:16px;
+  }
+
+  /* ---------- Header ---------- */
+  .resume-header{
+    border-top:5px solid var(--accent);
+    background:var(--paper-soft);
+    padding:38px 24px 30px;
+  }
+  .header-inner{
+    max-width:1040px;
+    margin:0 auto;
+  }
+  .resume-header h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(2rem, 4.2vw, 2.7rem);
+    margin:0 0 2px;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  .resume-header .title{
+    font-family:var(--font-mono);
+    font-size:0.95rem;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--accent-dark);
+    margin:0 0 18px;
+    font-weight:600;
+  }
+
+  .contact-list{
+    list-style:none;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 22px;
+    padding:0;
+    margin:0;
+  }
+  .contact-list li{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-size:0.92rem;
+  }
+  .contact-list .tag{
+    font-family:var(--font-mono);
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--accent-dark);
+    background:var(--accent-soft);
+    padding:2px 6px;
+    border-radius:3px;
+    line-height:1.5;
+  }
+  .contact-list a{
+    color:var(--ink-2);
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+  }
+  .contact-list a:hover{
+    color:var(--accent-dark);
+    border-bottom-color:var(--accent-2);
+  }
+
+  /* ---------- Summary ---------- */
+  .summary{
+    max-width:1040px;
+    margin:0 auto;
+    padding:26px 24px 6px;
+  }
+  .summary p{
+    margin:10px 0 0;
+    padding-left:16px;
+    border-left:3px solid var(--accent-soft);
+    color:var(--ink-2);
+    font-size:1.01rem;
+    max-width:76ch;
+  }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-3);
+    margin:0;
+  }
+
+  /* ---------- Layout ---------- */
+  .layout{
+    max-width:1040px;
+    margin:0 auto;
+    padding:10px 24px 60px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,320px);
+    gap:0 48px;
+    align-items:start;
+  }
+  .main-col, .side-col{min-width:0;}
+
+  .section-title{
+    font-family:var(--font-body);
+    font-size:1.15rem;
+    font-weight:700;
+    color:var(--ink);
+    margin:40px 0 18px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .main-col > section:first-of-type .section-title,
+  .side-col > section:first-of-type .section-title{
+    margin-top:14px;
+  }
+  .section-title::after{
+    content:'';
+    flex:1;
+    height:1px;
+  }
+
+  /* ---------- Timeline (experience / projects) ---------- */
+  .timeline{
+    position:relative;
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:5px;
+    top:6px;
+    bottom:6px;
+    width:2px;
+    background:var(--line);
+  }
+  .entry{
+    position:relative;
+    padding-left:28px;
+    margin-bottom:30px;
+  }
+  .entry:last-child{margin-bottom:0;}
+  .entry::before{
+    content:'';
+    position:absolute;
+    left:0px;
+    top:5px;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 3px var(--bg);
+  }
+  .entry-head{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:2px 14px;
+    margin-bottom:3px;
+  }
+  .entry-org{
+    font-weight:700;
+    color:var(--ink);
+    font-size:1.03rem;
+  }
+  .entry-role{
+    color:var(--accent-dark);
+    font-weight:600;
+    font-size:0.93rem;
+    margin:0 0 8px;
+  }
+  .entry-date{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--ink-3);
+    white-space:nowrap;
+  }
+  .entry ul{
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+  .entry ul li{
+    position:relative;
+    padding-left:16px;
+    margin-bottom:6px;
+    font-size:0.94rem;
+    color:var(--ink-2);
+  }
+  .entry ul li::before{
+    content:'\203A';
+    position:absolute;
+    left:0;
+    color:var(--accent);
+    font-weight:700;
+  }
+  .entry .meta-line{
+    font-size:0.87rem;
+    color:var(--ink-3);
+    margin:8px 0 0;
+  }
+  .entry .meta-line strong{
+    color:var(--ink-2);
+  }
+
+  .tag-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:8px;
+  }
+  .tag-pill{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    color:var(--accent-dark);
+    background:var(--accent-soft);
+    border:1px solid transparent;
+    padding:2px 8px;
+    border-radius:999px;
+    line-height:1.6;
+    white-space:nowrap;
+  }
+
+  /* ---------- Sidebar sections ---------- */
+  .side-col .block{
+    margin-bottom:26px;
+  }
+  .side-col .block:last-child{margin-bottom:0;}
+  .side-col h3{
+    font-size:0.95rem;
+    font-weight:700;
+    color:var(--ink);
+    margin:0 0 4px;
+  }
+  .side-col .sub-heading{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--ink-3);
+    margin:16px 0 6px;
+  }
+  .side-col .sub-heading:first-child{margin-top:0;}
+  .side-col p{margin:2px 0 0;font-size:0.9rem;}
+  .side-col .loc{color:var(--ink-3);font-size:0.85rem;}
+  .side-col .date{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--ink-3);
+  }
+
+  .cert-item, .award-item{
+    padding-left:14px;
+    border-left:2px solid var(--line);
+    margin-bottom:14px;
+  }
+  .cert-item:last-child, .award-item:last-child{margin-bottom:0;}
+  .cert-item .name, .award-item .name{
+    font-weight:600;
+    color:var(--ink);
+    font-size:0.9rem;
+    display:block;
+  }
+
+  .patent-title{
+    font-weight:600;
+    color:var(--ink);
+    font-size:0.9rem;
+    line-height:1.4;
+  }
+  .patent-meta{
+    font-size:0.82rem;
+    color:var(--ink-3);
+    margin-top:6px;
+  }
+  .patent-meta div{margin-top:2px;}
+  .patent-meta code{
+    font-family:var(--font-mono);
+    background:var(--paper-soft);
+    padding:1px 5px;
+    border-radius:3px;
+    font-size:0.78rem;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:760px){
+    .layout{
+      grid-template-columns:1fr;
+    }
+    .side-col{
+      margin-top:8px;
+      padding-top:20px;
+      border-top:1px solid var(--line);
+    }
+    .resume-header{padding:28px 18px 24px;}
+    .summary{padding:22px 18px 4px;}
+    .layout{padding:10px 18px 50px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+  }
+
+  /* ---------- Print ---------- */
+  @media print{
+    body{font-size:12px;}
+    .resume-header{background:none;border-top:3px solid var(--accent);padding:0 0 16px;}
+    .skip-link{display:none;}
+    .layout{
+      display:block;
+      max-width:100%;
+      padding:14px 6px 0;
+    }
+    .side-col{
+      margin-top:20px;
+      border-top:1px solid var(--line);
+      padding-top:16px;
+    }
+    .summary{padding:16px 6px 0;}
+    .tag-pill{background:none;border:1px solid var(--line);}
+    .entry, .cert-item, .award-item{page-break-inside:avoid;}
+    a{color:var(--ink-2);text-decoration:none;}
+    .section-title{margin-top:22px;}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="resume-header">
+  <div class="header-inner">
+    <h1>Tushar Kakkar</h1>
+    <p class="title">Manager - Data Engineering</p>
+    <ul class="contact-list" aria-label="Contact information">
+      <li><span class="tag">loc</span><a href="https://maps.app.goo.gl/h4cv8dLFFq3w3XQ5A">Gurgaon</a></li>
+      <li><span class="tag">gh</span><a href="https://www.github.com/in/kakkartushar1/">kakkartushar1</a></li>
+      <li><span class="tag">in</span><a href="https://www.linkedin.com/in/tusharkaka/">tusharkaka</a></li>
+      <li><span class="tag">mail</span><a href="mailto:kakkar.tushar1@gmail.com">kakkar.tushar1@gmail.com</a></li>
+      <li><span class="tag">tel</span><a href="tel:+918800408115">8800408115</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="summary" aria-labelledby="summary-heading">
+  <div class="header-inner">
+    <h2 id="summary-heading" class="eyebrow">Professional Summary</h2>
+    <p>Data Engineering leader with 13+ years of experience designing and implementing enterprise-scale real-time streaming architectures. Expert in building high-throughput data pipelines using Apache Kafka, Spark Streaming, and Flink across cloud and on-premise environments. Proven track record delivering 60% performance improvements through custom streaming solutions and leading teams in mission-critical financial services implementations.</p>
+  </div>
+</section>
+
+<div class="layout">
+  <main id="main" class="main-col" aria-label="Work experience and projects">
+
+    <section aria-labelledby="experience-heading">
+      <h2 id="experience-heading" class="section-title">Work Experience</h2>
+      <div class="timeline">
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Publicis Sapient</span>
+            <span class="entry-date">September 2023 &ndash; Present</span>
+          </div>
+          <p class="entry-role">Manager - Data Engineering</p>
+          <ul>
+            <li>Led team of 10+ data engineers building real-time streaming pipelines processing 500K+ events/second using Kafka and Spark Streaming, achieving 99.9% uptime SLA</li>
+            <li>Architected and deployed scalable ETL/ELT pipelines on Kubernetes (GKS) processing 2TB+ daily data volume with automated CI/CD using Jenkins and Terraform</li>
+            <li>Implemented Apache NiFi-based data ingestion framework reducing data onboarding time by 40% while ensuring data governance compliance using Collibra</li>
+            <li>Designed data warehouse optimization strategies using BigQuery and Cloud Spanner, improving query performance by 35%</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Publicis Sapient</span>
+            <span class="entry-date">June 2021 &ndash; August 2023</span>
+          </div>
+          <p class="entry-role">Senior Associate L2 - Data Engineering</p>
+          <ul>
+            <li>Architected real-time streaming platform using Kafka Streams and Spark Streaming processing 100K+ transactions/second from mainframe to ODS, reducing MIPS by 60%</li>
+            <li>Deployed stateful stream processing applications on AKS (Kubernetes) with automated CI/CD pipelines using Jenkins and Azure DevOps</li>
+            <li>Implemented Qlik Replicate CDC and Kafka Connect for real-time data ingestion with exactly-once semantics, achieving zero data loss</li>
+            <li>Built monitoring and alerting using New Relic for 24/7 pipeline health tracking across 15+ microservices</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Ernst &amp; Young LLP</span>
+            <span class="entry-date">May 2019 &ndash; June 2021</span>
+          </div>
+          <p class="entry-role">Senior Consultant - Financial Services Analytics</p>
+          <ul>
+            <li>Ingested 2 Realtime Data SORs and 2 Batch Data SORs into the Data Lake.</li>
+            <li>Created 3 ODLs on the Data Lake on the Ingested SOR data.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-org">WNS Global Services</span>
+            <span class="entry-date">April 2016 &ndash; May 2019</span>
+          </div>
+          <p class="entry-role">Assistant Manager - Data Science</p>
+          <ul>
+            <li>Automated and optimized data pipelines and batch jobs, saving 23% computing time and 67% manual effort.</li>
+            <li>Trained sentiment analysis model with 95% accuracy on Twitter data using TensorFlow (Deep Learning).</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-org">WNS Global Services</span>
+            <span class="entry-date">April 2015 &ndash; April 2016</span>
+          </div>
+          <p class="entry-role">Lead Associate - Data Science</p>
+          <ul>
+            <li>Slashed customer email response time by 67% by creating an automated email classification platform.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-org">WNS Global Services</span>
+            <span class="entry-date">August 2013 &ndash; April 2015</span>
+          </div>
+          <p class="entry-role">Sr. Associate - Data Science</p>
+          <ul>
+            <li>Developed ads recommendation model that increased ad revenue of the client by 18%.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-org">WNS Global Services</span>
+            <span class="entry-date">June 2013 &ndash; July 2013</span>
+          </div>
+          <p class="entry-role">Intern - Data Science</p>
+          <ul>
+            <li>Introduced Text Mining capabilities in WNS R labs.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Geschickten Biosciences (now InterpretOmics)</span>
+            <span class="entry-date">May 2012 &ndash; June 2012</span>
+          </div>
+          <p class="entry-role">Research Intern</p>
+          <ul>
+            <li>Worked on HG19 human genome model-based genetic disease diagnosis using Big Data Analytics.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading" class="section-title">Projects</h2>
+      <div class="timeline">
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-org">AI Enablement &ndash; Deutsche Bank</span>
+            <span class="entry-date">2026&ndash;Now</span>
+          </div>
+          <p class="entry-role">GCP Cloud AI Enablement &amp; Integration</p>
+          <ul>
+            <li>Designs, builds, and governs enterprise-scale artificial intelligence and machine learning systems using Google Cloud Platform for whole Deutsche Bank Group wide integration.</li>
+          </ul>
+          <p class="meta-line"><strong>Domain:</strong> Banking and Financial Services - Group Wide</p>
+          <div class="tag-row" aria-label="Tools used">
+            <span class="tag-pill">Vertex AI</span><span class="tag-pill">Cloud Spanner</span><span class="tag-pill">Gemini Enterprise</span><span class="tag-pill">CX Agent</span><span class="tag-pill">Dialogflow CX</span><span class="tag-pill">Agent Platform</span><span class="tag-pill">BigQuery</span><span class="tag-pill">TTS</span><span class="tag-pill">GKS</span><span class="tag-pill">least privilege principles</span><span class="tag-pill">Sonarqube</span><span class="tag-pill">nexusIQ</span><span class="tag-pill">apigeeX</span><span class="tag-pill">bruno</span><span class="tag-pill">terraform</span><span class="tag-pill">helm charts</span><span class="tag-pill">istio</span><span class="tag-pill">CMEK</span><span class="tag-pill">KAJ</span><span class="tag-pill">VPC-SC</span><span class="tag-pill">Hashicorp Vault</span><span class="tag-pill">collibra</span><span class="tag-pill">zerotrust</span>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Data Ingestion Platform &ndash; Lloyds BCB CDA</span>
+            <span class="entry-date">2022&ndash;2026</span>
+          </div>
+          <p class="entry-role">Cloud Data Ingestion &amp; Integration</p>
+          <ul>
+            <li>Developed Data Ingestion platform for commercial banks, integrating accounting and open banking data.</li>
+          </ul>
+          <p class="meta-line"><strong>Domain:</strong> Banking and Financial Services - Commercial</p>
+          <div class="tag-row" aria-label="Tools used">
+            <span class="tag-pill">Java</span><span class="tag-pill">Cloud Spanner</span><span class="tag-pill">Apache Kafka</span><span class="tag-pill">GCP</span><span class="tag-pill">Jenkins</span><span class="tag-pill">BigQuery</span><span class="tag-pill">Gradle</span><span class="tag-pill">GKS</span><span class="tag-pill">Spring boot</span><span class="tag-pill">Sonarqube</span><span class="tag-pill">nexusIQ</span><span class="tag-pill">apigeeX</span><span class="tag-pill">postman gcloud cli</span><span class="tag-pill">terraform</span><span class="tag-pill">helm charts</span><span class="tag-pill">istilo</span><span class="tag-pill">debezium</span><span class="tag-pill">confluent</span><span class="tag-pill">Kafka connect</span><span class="tag-pill">state management</span><span class="tag-pill">Hashicorp Vault</span><span class="tag-pill">collibra</span><span class="tag-pill">data modeling</span><span class="tag-pill">semantic layer design</span><span class="tag-pill">dataflow</span><span class="tag-pill">zerotrust</span>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Speedlayer &ndash; Bangkok Bank</span>
+            <span class="entry-date">2021&ndash;2022</span>
+          </div>
+          <p class="entry-role">Mainframe Offloader</p>
+          <ul>
+            <li>Created a custom mainframe offloader for international bank, enabling real-time data stream and saving 60% MIPS on mainframe</li>
+          </ul>
+          <p class="meta-line"><strong>Domain:</strong> Banking and Financial Services - Retail</p>
+          <div class="tag-row" aria-label="Tools used">
+            <span class="tag-pill">Java</span><span class="tag-pill">Cassandra</span><span class="tag-pill">Apache Kafka</span><span class="tag-pill">Kstreams</span><span class="tag-pill">Jenkins</span><span class="tag-pill">Azure DevOPS</span><span class="tag-pill">AKS</span><span class="tag-pill">Spring boot</span><span class="tag-pill">Scala</span><span class="tag-pill">Spark SQL</span><span class="tag-pill">HIVE</span><span class="tag-pill">Thrift</span><span class="tag-pill">New Relic</span><span class="tag-pill">Confluent Cloud</span><span class="tag-pill">Datastax Astra</span><span class="tag-pill">Qlik Attinuty replicate CDC</span><span class="tag-pill">kafka connect</span><span class="tag-pill">stateful stream processing</span>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Integrated Data - AMEX</span>
+            <span class="entry-date">2019&ndash;2021</span>
+          </div>
+          <p class="entry-role">Big Data Integration</p>
+          <ul>
+            <li>Main Data Engineer on big data integration project for a global financial client</li>
+          </ul>
+          <p class="meta-line"><strong>Domain:</strong> Banking and Financial Services - Credit Card</p>
+          <div class="tag-row" aria-label="Tools used">
+            <span class="tag-pill">Java</span><span class="tag-pill">Python</span><span class="tag-pill">Apache Kafka</span><span class="tag-pill">Docker</span><span class="tag-pill">Jenkins</span><span class="tag-pill">Bitbucket</span><span class="tag-pill">OpenShift</span><span class="tag-pill">Spring boot</span><span class="tag-pill">Spark SQL</span><span class="tag-pill">HIVE</span><span class="tag-pill">ElasticSearch</span><span class="tag-pill">Tableau</span><span class="tag-pill">Jethro</span>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Trend Discovery and Competitor Identification &ndash; Coca Cola</span>
+            <span class="entry-date">2018&ndash;2019</span>
+          </div>
+          <p class="entry-role">Text Mining</p>
+          <ul>
+            <li>Developed a trend discovery and competitor identification system for Coca Cola</li>
+          </ul>
+          <p class="meta-line"><strong>Domain:</strong> Retail - Beverages - NARTD</p>
+          <div class="tag-row" aria-label="Tools used">
+            <span class="tag-pill">Java</span><span class="tag-pill">Python</span><span class="tag-pill">Apache Kafka</span><span class="tag-pill">MongoDB</span><span class="tag-pill">AWS EC2</span><span class="tag-pill">Horeca</span><span class="tag-pill">MINTEL</span><span class="tag-pill">NELSON</span><span class="tag-pill">Twitter APIs</span><span class="tag-pill">Google Trends APIs</span><span class="tag-pill">Netbase</span><span class="tag-pill">Kubernetes</span><span class="tag-pill">Docker</span><span class="tag-pill">Jenkins</span><span class="tag-pill">Gitlab</span><span class="tag-pill">Webhose</span><span class="tag-pill">Webz</span>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-org">SocioSEER &ndash; British Airways, Sony Music</span>
+            <span class="entry-date">2014&ndash;2019</span>
+          </div>
+          <p class="entry-role">Social Media Analytics Suite</p>
+          <ul>
+            <li>Developed SocioSEER - a social media analytics platform for multiple domains</li>
+          </ul>
+          <p class="meta-line"><strong>Domain:</strong> Multiple (Banking, Insurance, Airlines, OTA, Telecom, Media)</p>
+          <div class="tag-row" aria-label="Tools used">
+            <span class="tag-pill">Hybrid cloud (local, azure, aws)</span><span class="tag-pill">MongoDB</span><span class="tag-pill">Linux</span><span class="tag-pill">Java</span><span class="tag-pill">Python</span><span class="tag-pill">Spring Boot</span><span class="tag-pill">TensorFlow</span><span class="tag-pill">Keras</span><span class="tag-pill">Docker swarm</span><span class="tag-pill">Weka</span><span class="tag-pill">Stanford NER</span><span class="tag-pill">Stanford NLP</span>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Neural Machine Translator</span>
+            <span class="entry-date">2018&ndash;2019</span>
+          </div>
+          <p class="entry-role">Language Translation API</p>
+          <ul>
+            <li>Developed a neural machine translator of 40 languages</li>
+          </ul>
+          <p class="meta-line"><strong>Domain:</strong> Internal product to reduce dependency on google translate APIs</p>
+          <div class="tag-row" aria-label="Tools used">
+            <span class="tag-pill">Python</span><span class="tag-pill">OpenNMT</span><span class="tag-pill">Nvidia CUDA</span><span class="tag-pill">AWS EC2</span><span class="tag-pill">PyTorch</span><span class="tag-pill">GPU servers on Azure cloud</span>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-org">InTouch</span>
+            <span class="entry-date">2017&ndash;2018</span>
+          </div>
+          <p class="entry-role">Social Media Customer Support Platform</p>
+          <ul>
+            <li>Integrated customer support platform</li>
+          </ul>
+          <p class="meta-line"><strong>Domain:</strong> Internal product to make SocioSeer&#96;s offering more appealing</p>
+          <div class="tag-row" aria-label="Tools used">
+            <span class="tag-pill">Java</span><span class="tag-pill">Trustpilot APIs</span><span class="tag-pill">Spring Boot</span><span class="tag-pill">Python</span><span class="tag-pill">Flask</span><span class="tag-pill">Webhooks</span><span class="tag-pill">AWS EC2</span><span class="tag-pill">Facebook APIs</span>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Outreach</span>
+            <span class="entry-date">2017&ndash;2018</span>
+          </div>
+          <p class="entry-role">Social Media Campaign Management Platform</p>
+          <ul>
+            <li>Campaign management platform to run social media campaigns on Facebook and Twitter</li>
+          </ul>
+          <p class="meta-line"><strong>Domain:</strong> Internal product to make SocioSeer&#96;s offering more appealing</p>
+          <div class="tag-row" aria-label="Tools used">
+            <span class="tag-pill">Java EE</span><span class="tag-pill">Twitter APIs</span><span class="tag-pill">Facebook APIs</span><span class="tag-pill">Spring Framework</span><span class="tag-pill">Lombok</span>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-org">Credit Risk Analysis</span>
+            <span class="entry-date">2013&ndash;2014</span>
+          </div>
+          <p class="entry-role">Reducing probability of default</p>
+          <ul>
+            <li>Developed a credit risk analysis model for CUA</li>
+          </ul>
+          <p class="meta-line"><strong>Domain:</strong> Banking and Financial Services</p>
+          <div class="tag-row" aria-label="Tools used">
+            <span class="tag-pill">R</span><span class="tag-pill">RStudio</span><span class="tag-pill">logistic regression</span><span class="tag-pill">random forest</span><span class="tag-pill">SVM</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <aside class="side-col" aria-label="Education, skills, and credentials">
+
+    <section class="block" aria-labelledby="education-heading">
+      <h2 id="education-heading" class="section-title">Education</h2>
+      <h3>IIITM - Gwalior</h3>
+      <p>5-year Integrated Postgraduate (B. Tech + M. Tech) Information Technology &amp; Communication</p>
+      <p class="date">July 2008 &ndash; June 2013</p>
+      <p class="loc">Atal Bihari Vajpayee - Indian Institute of Information Technology and Management, Gwalior</p>
+    </section>
+
+    <section class="block" aria-labelledby="skills-heading">
+      <h2 id="skills-heading" class="section-title">Skills</h2>
+
+      <h3>Core Technical Skills</h3>
+
+      <p class="sub-heading">Streaming &amp; Processing</p>
+      <div class="tag-row"><span class="tag-pill">Apache Kafka</span><span class="tag-pill">Spark Streaming</span><span class="tag-pill">Kafka Streams</span><span class="tag-pill">Apache Flink</span><span class="tag-pill">Spark SQL</span><span class="tag-pill">PySpark</span></div>
+
+      <p class="sub-heading">Container Orchestration</p>
+      <div class="tag-row"><span class="tag-pill">Kubernetes</span><span class="tag-pill">OpenShift</span><span class="tag-pill">AKS</span><span class="tag-pill">GKS</span><span class="tag-pill">Helm Charts</span><span class="tag-pill">Istio</span></div>
+
+      <p class="sub-heading">Data Integration</p>
+      <div class="tag-row"><span class="tag-pill">Apache NiFi</span><span class="tag-pill">Kafka Connect</span><span class="tag-pill">Debezium</span><span class="tag-pill">Qlik Replicate</span></div>
+
+      <p class="sub-heading">Workflow Orchestration</p>
+      <div class="tag-row"><span class="tag-pill">Airflow</span><span class="tag-pill">Jenkins</span></div>
+
+      <p class="sub-heading">Big Data Platforms</p>
+      <div class="tag-row"><span class="tag-pill">Cloudera Hadoop</span><span class="tag-pill">HDFS</span><span class="tag-pill">Hive</span><span class="tag-pill">Databricks</span></div>
+
+      <p class="sub-heading">CI/CD</p>
+      <div class="tag-row"><span class="tag-pill">Jenkins</span><span class="tag-pill">Azure DevOps</span><span class="tag-pill">Terraform</span><span class="tag-pill">GitLab</span><span class="tag-pill">Bitbucket</span></div>
+
+      <p class="sub-heading">Programming Languages</p>
+      <div class="tag-row"><span class="tag-pill">Java</span><span class="tag-pill">Python</span><span class="tag-pill">SQL</span><span class="tag-pill">Scala</span></div>
+
+      <p class="sub-heading">Cloud Platforms</p>
+      <div class="tag-row"><span class="tag-pill">Amazon Web Services</span><span class="tag-pill">Microsoft Azure</span><span class="tag-pill">Google Cloud Platform</span></div>
+
+      <p class="sub-heading">Hadoop Ecosystem</p>
+      <div class="tag-row"><span class="tag-pill">Apache Kafka</span><span class="tag-pill">HDFS</span><span class="tag-pill">Spark SQL</span><span class="tag-pill">Hive</span><span class="tag-pill">Spark Streaming</span><span class="tag-pill">Cassandra</span><span class="tag-pill">Apache Beam</span><span class="tag-pill">Databricks</span><span class="tag-pill">PySpark</span></div>
+
+      <p class="sub-heading">Cloud Databases</p>
+      <div class="tag-row"><span class="tag-pill">Google Spanner</span><span class="tag-pill">Datastax</span><span class="tag-pill">BigQuery</span><span class="tag-pill">Azure Cosmos DB</span><span class="tag-pill">MariaDB</span><span class="tag-pill">Snowflake</span></div>
+
+      <p class="sub-heading">NoSQL Databases</p>
+      <div class="tag-row"><span class="tag-pill">MongoDB</span><span class="tag-pill">Elasticsearch</span><span class="tag-pill">Cassandra</span><span class="tag-pill">Cosmos DB</span><span class="tag-pill">BigQuery</span></div>
+
+      <p class="sub-heading">Streaming Analytics</p>
+      <div class="tag-row"><span class="tag-pill">Apache Kafka</span></div>
+
+      <p class="sub-heading">Orchestration</p>
+      <div class="tag-row"><span class="tag-pill">Jenkins</span><span class="tag-pill">Airflow</span><span class="tag-pill">Helm</span></div>
+
+      <p class="sub-heading">Data Modeling</p>
+      <div class="tag-row"><span class="tag-pill">Staging</span><span class="tag-pill">Curation</span><span class="tag-pill">Semantic Layer Design</span></div>
+
+      <p class="sub-heading">Data Governance</p>
+      <div class="tag-row"><span class="tag-pill">Collibra</span><span class="tag-pill">Alation</span></div>
+
+      <p class="sub-heading">Reconciliation</p>
+      <div class="tag-row"><span class="tag-pill">Fluid</span><span class="tag-pill">Autorek</span></div>
+
+      <p class="sub-heading">Change Data Capture (CDC)</p>
+      <div class="tag-row"><span class="tag-pill">Qlik Replicate</span><span class="tag-pill">Debezium</span></div>
+
+      <p class="sub-heading">GENAI</p>
+      <div class="tag-row"><span class="tag-pill">Prompt Engineering</span><span class="tag-pill">LangChain</span><span class="tag-pill">RAG</span><span class="tag-pill">Ollama</span><span class="tag-pill">openAI</span><span class="tag-pill">Gemini Pro</span></div>
+
+      <p class="sub-heading">Data Integration</p>
+      <div class="tag-row"><span class="tag-pill">Apache Nifi</span><span class="tag-pill">Talend</span></div>
+
+      <p class="sub-heading">Data Visualization</p>
+      <div class="tag-row"><span class="tag-pill">Tableau</span><span class="tag-pill">Looker</span><span class="tag-pill">LookML</span></div>
+
+      <p class="sub-heading">Core Banking</p>
+      <div class="tag-row"><span class="tag-pill">Though Machine</span><span class="tag-pill">Mambu</span></div>
+    </section>
+
+    <section class="block" aria-labelledby="patents-heading">
+      <h2 id="patents-heading" class="section-title">Patents</h2>
+      <p class="patent-title">Method and System for Determining Equity Index for a Brand</p>
+      <div class="patent-meta">
+        <div class="date">2018</div>
+        <div>USA, India</div>
+        <div>PCT: <code>PCT/IB2017/053103</code></div>
+        <div>Indian: <code>201611018362</code></div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="certifications-heading">
+      <h2 id="certifications-heading" class="section-title">Certifications</h2>
+
+      <div class="cert-item">
+        <span class="name">AIS-C01 : AWS Certified AI Practitioner</span>
+        <span class="date">2024</span>
+      </div>
+      <div class="cert-item">
+        <span class="name">Sapient Big Data developer</span>
+        <span class="date">2021</span>
+      </div>
+      <div class="cert-item">
+        <span class="name">EY Bronze badge for Data Architecture</span>
+        <span class="date">2020</span>
+      </div>
+      <div class="cert-item">
+        <span class="name">Simplilearn Big Data Hadoop and Spark Developer</span>
+        <span class="date">2020</span>
+      </div>
+      <div class="cert-item">
+        <span class="name">Simplilearn Core Java</span>
+        <span class="date">2019</span>
+      </div>
+      <div class="cert-item">
+        <span class="name">Agile at Work: Building Your Agile Team</span>
+        <span class="date">2018</span>
+      </div>
+      <div class="cert-item">
+        <span class="name">Coursera Introduction to Big Data</span>
+        <span class="date">2017</span>
+      </div>
+      <div class="cert-item">
+        <span class="name">Coursera Computing for Data Analysis</span>
+        <span class="date">2016</span>
+      </div>
+      <div class="cert-item">
+        <span class="name">HPES International Certification in J2EE with struts</span>
+        <span class="date">2011</span>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="awards-heading">
+      <h2 id="awards-heading" class="section-title">Awards</h2>
+
+      <div class="award-item">
+        <span class="name">Celebrating Excellence</span>
+        <span class="date">Oct 2024</span>
+        <p class="loc">Publicis Sapient</p>
+      </div>
+      <div class="award-item">
+        <span class="name">Silver Globe Award</span>
+        <span class="date">May 2019</span>
+        <p class="loc">WNS Global Services</p>
+      </div>
+      <div class="award-item">
+        <span class="name">COO Out-performance</span>
+        <span class="date">April 2016</span>
+        <p class="loc">WNS Global Services</p>
+      </div>
+      <div class="award-item">
+        <span class="name">Wincubate II</span>
+        <span class="date">March 2014</span>
+        <p class="loc">WNS Global Services</p>
+        <p class="loc">CEO Entrepreneurship Challenge</p>
+      </div>
+    </section>
+
+  </aside>
+</div>
+
+</body>
+</html>
